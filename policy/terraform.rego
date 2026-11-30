@@ -17,6 +17,6 @@ deny contains msg if {
   resource.mode == "managed"
   resource.change.after != null
   resource.type == "aws_subnet"
-  resource.change.after.map_public_ip_on_launch == true
-  msg := sprintf("%s must not assign public IPs", [resource.address])
+  object.get(resource.change.after, "map_public_ip_on_launch", null) != false
+  msg := sprintf("%s must explicitly disable public IP assignment", [resource.address])
 }

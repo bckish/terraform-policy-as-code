@@ -19,3 +19,8 @@ test_deletion_and_data_ignored if {
   violations := deny with input as {"resource_changes":[{"mode":"managed","type":"aws_vpc","address":"aws_vpc.example","change":{"after":null}},{"mode":"data","type":"aws_vpc","address":"data.aws_vpc.example","change":{"after":{}}}]}
   count(violations) == 0
 }
+
+test_unknown_public_ip_not_accepted if {
+  violations := deny with input as {"resource_changes":[{"mode":"managed","type":"aws_subnet","address":"aws_subnet.example","change":{"after":{"tags":{"owner":"platform","environment":"qa"}},"after_unknown":{"map_public_ip_on_launch":true}}}]}
+  count(violations) == 1
+}
